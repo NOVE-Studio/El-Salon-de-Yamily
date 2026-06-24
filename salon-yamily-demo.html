@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>El Salón de Yamily | Belleza &amp; Cuidado Personal en Valladolid, Yucatán</title>
+<style>
+  :root{
+    --green:#1FCB6B;
+    --green-glow:#2ECC71;
+    --black:#0A0A0A;
+    --card:#151515;
+    --white:#F5F5F5;
+    --muted:#9A9A9A;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--black);
+    color:var(--white);
+    font-family:'Segoe UI', Arial, sans-serif;
+    line-height:1.6;
+  }
+  a{color:inherit;text-decoration:none;}
+  .container{max-width:960px;margin:0 auto;padding:0 20px;}
+
+  /* HERO */
+  .hero{
+    padding:70px 20px 60px;
+    text-align:center;
+    background:radial-gradient(ellipse at top, rgba(46,204,113,0.18), transparent 70%), var(--black);
+    border-bottom:1px solid #1f1f1f;
+  }
+  .hero .badge{
+    display:inline-block;
+    width:64px;height:64px;
+    border-radius:50%;
+    background:var(--black);
+    border:2px solid var(--green);
+    line-height:60px;
+    font-weight:700;
+    font-style:italic;
+    color:var(--green);
+    margin-bottom:18px;
+    font-size:22px;
+  }
+  .hero h1{
+    font-size:2.4rem;
+    font-weight:700;
+    letter-spacing:0.5px;
+    margin-bottom:10px;
+    text-shadow:0 0 18px rgba(46,204,113,0.35);
+  }
+  .hero h1 span{color:var(--green-glow);font-style:italic;}
+  .hero p.tagline{
+    color:var(--muted);
+    font-size:1.05rem;
+    max-width:480px;
+    margin:0 auto 30px;
+  }
+  .cta{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--green);
+    color:#062b14;
+    font-weight:700;
+    padding:14px 28px;
+    border-radius:30px;
+    font-size:1rem;
+    box-shadow:0 0 22px rgba(46,204,113,0.4);
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .cta:hover{transform:scale(1.04);box-shadow:0 0 30px rgba(46,204,113,0.55);}
+  .social-proof{
+    margin-top:28px;
+    color:var(--muted);
+    font-size:0.9rem;
+    letter-spacing:0.3px;
+  }
+  .social-proof strong{color:var(--white);}
+
+  /* SECTION HEADERS */
+  section{padding:60px 0;}
+  .section-title{
+    font-size:1.7rem;
+    font-weight:700;
+    text-align:center;
+    margin-bottom:8px;
+  }
+  .section-title span{color:var(--green-glow);}
+  .section-sub{
+    text-align:center;
+    color:var(--muted);
+    max-width:520px;
+    margin:0 auto 40px;
+    font-size:0.95rem;
+  }
+
+  /* SERVICIOS */
+  .servicios{background:#0d0d0d;border-top:1px solid #1f1f1f;border-bottom:1px solid #1f1f1f;}
+  .servicios-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:18px;
+  }
+  .servicio-card{
+    background:var(--card);
+    border:1px solid #232323;
+    border-radius:14px;
+    padding:24px 20px;
+    transition:border-color 0.2s ease, transform 0.2s ease;
+  }
+  .servicio-card:hover{border-color:var(--green); transform:translateY(-3px);}
+  .servicio-icon{
+    width:42px;height:42px;
+    border-radius:10px;
+    background:rgba(46,204,113,0.12);
+    color:var(--green-glow);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.3rem;
+    margin-bottom:14px;
+  }
+  .servicio-card h3{font-size:1.05rem;margin-bottom:6px;}
+  .servicio-card p{color:var(--muted);font-size:0.88rem;}
+
+  /* SOBRE NOSOTROS */
+  .sobre{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:24px;
+  }
+  .sobre-card{
+    background:linear-gradient(145deg, var(--card), #101010);
+    border:1px solid #232323;
+    border-radius:16px;
+    padding:32px 28px;
+  }
+  .sobre-card h3{color:var(--green-glow);font-size:1.1rem;margin-bottom:10px;}
+  .sobre-card p{color:#cfcfcf;font-size:0.95rem;}
+  .stats-row{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    margin-top:36px;
+    flex-wrap:wrap;
+  }
+  .stat{text-align:center;}
+  .stat .num{font-size:1.8rem;font-weight:700;color:var(--green-glow);}
+  .stat .label{color:var(--muted);font-size:0.85rem;}
+
+  /* RESEÑAS */
+  .resenas{background:#0d0d0d;border-top:1px solid #1f1f1f;border-bottom:1px solid #1f1f1f;}
+  .resenas-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
+    gap:18px;
+  }
+  .resena-card{
+    background:var(--card);
+    border:1px solid #232323;
+    border-radius:14px;
+    padding:22px;
+  }
+  .stars{color:var(--green-glow);font-size:0.95rem;margin-bottom:10px;letter-spacing:2px;}
+  .resena-card p{color:#cfcfcf;font-size:0.9rem;font-style:italic;margin-bottom:14px;}
+  .resena-name{color:var(--white);font-weight:600;font-size:0.88rem;}
+
+  /* UBICACION */
+  .ubicacion-box{
+    background:linear-gradient(145deg, var(--card), #101010);
+    border:1px solid #232323;
+    border-radius:16px;
+    padding:36px 28px;
+    text-align:center;
+  }
+  .ubicacion-box .map-placeholder{
+    height:160px;
+    border-radius:12px;
+    background:repeating-linear-gradient(45deg, #161616, #161616 10px, #1c1c1c 10px, #1c1c1c 20px);
+    border:1px solid #2a2a2a;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--muted);
+    font-size:0.85rem;
+    margin-bottom:24px;
+  }
+  .info-line{margin-bottom:10px;color:#cfcfcf;font-size:0.95rem;}
+  .info-line strong{color:var(--white);}
+
+  footer{
+    text-align:center;
+    padding:30px 20px;
+    color:var(--muted);
+    font-size:0.8rem;
+    border-top:1px solid #1f1f1f;
+  }
+  footer .green{color:var(--green-glow);}
+
+  @media (min-width:680px){
+    .sobre{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge">eS</div>
+    <h1>El Salón <span>de Yamily</span></h1>
+    <p class="tagline">Belleza, cosmética y cuidado personal en el corazón de Valladolid, Yucatán.</p>
+    <a class="cta" href="https://wa.me/529851003590" target="_blank" rel="noopener">💬 Agenda tu cita por WhatsApp</a>
+    <div class="social-proof"><strong>924+</strong> seguidores nos respaldan en Facebook</div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="servicios">
+    <div class="container">
+      <h2 class="section-title">Nuestros <span>Servicios</span></h2>
+      <p class="section-sub">Cuidado profesional pensado para realzar tu belleza natural.</p>
+      <div class="servicios-grid">
+        <div class="servicio-card">
+          <div class="servicio-icon">✂️</div>
+          <h3>Cabello</h3>
+          <p>Corte, color, tratamientos y peinados para toda ocasión.</p>
+        </div>
+        <div class="servicio-card">
+          <div class="servicio-icon">💅</div>
+          <h3>Uñas</h3>
+          <p>Manicure, pedicure y diseños personalizados.</p>
+        </div>
+        <div class="servicio-card">
+          <div class="servicio-icon">💄</div>
+          <h3>Maquillaje</h3>
+          <p>Maquillaje profesional para eventos, novias y sesiones especiales.</p>
+        </div>
+        <div class="servicio-card">
+          <div class="servicio-icon">✨</div>
+          <h3>Tratamientos Faciales</h3>
+          <p>Limpieza facial e hidratación para una piel radiante.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE NOSOTROS -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">¿Por qué <span>elegirnos</span>?</h2>
+      <p class="section-sub">Más de 900 personas ya confían en nosotros en Valladolid.</p>
+      <div class="sobre">
+        <div class="sobre-card">
+          <h3>Confianza local</h3>
+          <p>Somos un salón establecido y reconocido en la comunidad, con una base de clientas fieles que nos recomiendan constantemente.</p>
+        </div>
+        <div class="sobre-card">
+          <h3>Atención personalizada</h3>
+          <p>Cada servicio se adapta a ti. Escuchamos lo que buscas y te ayudamos a lograrlo con calidez y profesionalismo.</p>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="stat"><div class="num">924+</div><div class="label">Seguidores</div></div>
+        <div class="stat"><div class="num">171+</div><div class="label">Publicaciones</div></div>
+        <div class="stat"><div class="num">5★</div><div class="label">Reputación</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEÑAS -->
+  <section class="resenas">
+    <div class="container">
+      <h2 class="section-title">Lo que dicen <span>de nosotros</span></h2>
+      <p class="section-sub">Espacio reservado para tus reseñas reales de Facebook y Google.</p>
+      <div class="resenas-grid">
+        <div class="resena-card">
+          <div class="stars">★★★★★</div>
+          <p>"Excelente atención, siempre salgo encantada con los resultados."</p>
+          <div class="resena-name">— Clienta de Valladolid</div>
+        </div>
+        <div class="resena-card">
+          <div class="stars">★★★★★</div>
+          <p>"El mejor salón de la zona, muy recomendado."</p>
+          <div class="resena-name">— Clienta de Valladolid</div>
+        </div>
+        <div class="resena-card">
+          <div class="stars">★★★★★</div>
+          <p>"Profesionales y muy amables, siempre quedo satisfecha."</p>
+          <div class="resena-name">— Clienta de Valladolid</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UBICACION Y CONTACTO -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Ubicación &amp; <span>Contacto</span></h2>
+      <div class="ubicacion-box">
+        <div class="map-placeholder">📍 Mapa próximamente</div>
+        <div class="info-line"><strong>Dirección:</strong> C. 39 #189, Sta. Ana, 97780 Valladolid, Yucatán</div>
+        <div class="info-line"><strong>WhatsApp:</strong> 985 100 3590</div>
+        <a class="cta" href="https://wa.me/529851003590" target="_blank" rel="noopener" style="margin-top:18px;">💬 Escríbenos ahora</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    El <span class="green">Salón</span> de Yamily · Valladolid, Yucatán · Demo de sitio web
+  </footer>
+
+</body>
+</html>
